@@ -1,4 +1,92 @@
-html,
-body {
+:root {
+	--color-ivory: #F5F3ED;
+	--color-charcoal: #202020;
+	--color-terracotta: #BD765E;
+	--color-warm-grey: #D9D5CC;
+
+	--font-heading: "Poppins", Arial, sans-serif;
+	--font-body: "DM Sans", Arial, sans-serif;
+
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.25rem;
+	--space-6: 1.5rem;
+	--space-8: 2rem;
+	--space-10: 2.5rem;
+	--space-12: 3rem;
+	--space-16: 4rem;
+	--space-20: 5rem;
+
+	--container-width: 1180px;
+	--radius-sm: 5px;
+	--radius-md: 10px;
+	--radius-lg: 16px;
+	--line-height-body: 1.65;
+	--line-height-heading: 1.05;
+	--transition-base: 180ms ease;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	min-width: 320px;
+	background: var(--color-ivory);
+	color: var(--color-charcoal);
 	overflow-x: hidden;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	min-width: 320px;
+	min-height: 100vh;
+	margin: 0;
+	background: var(--color-ivory);
+	color: var(--color-charcoal);
+	font-family: var(--font-body);
+	font-size: 1rem;
+	line-height: var(--line-height-body);
+	overflow-x: hidden;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-heading);
+	line-height: var(--line-height-heading);
+}
+
+input,
+textarea,
+select {
+	font: inherit;
+}
+
+button {
+	font-family: var(--font-heading);
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+::selection {
+	background: var(--color-terracotta);
+	color: var(--color-ivory);
 }

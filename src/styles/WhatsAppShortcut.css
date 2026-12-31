@@ -1,0 +1,96 @@
+.whatsapp-shortcut {
+    position: fixed;
+    right: 100px;
+    bottom: 24px;
+    z-index: 49;
+}
+
+.whatsapp-shortcut__button {
+    display: grid;
+    width: 56px;
+    height: 56px;
+    place-items: center;
+    border: 1px solid #25D366;
+    border-radius: 50%;
+    background: #25D366;
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(32, 32, 32, 0.16);
+    transition: background-color var(--transition-base), border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.whatsapp-shortcut__icon {
+    width: 31px;
+    height: 31px;
+}
+
+.whatsapp-shortcut__tooltip {
+    position: absolute;
+    right: 68px;
+    top: 50%;
+    min-width: max-content;
+    padding: 8px 10px;
+    border: 1px solid var(--color-warm-grey);
+    border-radius: var(--radius-sm);
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%) translateX(6px);
+    transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.whatsapp-shortcut:hover .whatsapp-shortcut__tooltip,
+.whatsapp-shortcut:focus-within .whatsapp-shortcut__tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+.whatsapp-shortcut__button:hover,
+.whatsapp-shortcut__button:focus-visible {
+    border-color: #1DAE55;
+    background: #1DAE55;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(32, 32, 32, 0.21);
+}
+
+.whatsapp-shortcut__button:focus-visible {
+    outline: 2px solid var(--color-charcoal);
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .whatsapp-shortcut {
+        right: 86px;
+        bottom: 16px;
+    }
+
+    .whatsapp-shortcut__button {
+        width: 52px;
+        height: 52px;
+    }
+
+    .whatsapp-shortcut__icon {
+        width: 29px;
+        height: 29px;
+    }
+
+    .whatsapp-shortcut__tooltip {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-shortcut__button,
+    .whatsapp-shortcut__tooltip {
+        transition: none;
+    }
+
+    .whatsapp-shortcut__button:hover,
+    .whatsapp-shortcut__button:focus-visible {
+        transform: none;
+    }
+}

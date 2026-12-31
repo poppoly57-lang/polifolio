@@ -1,0 +1,93 @@
+.new-year-greeting {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-5);
+    align-items: start;
+    width: min(calc(100% - 48px), var(--container-width));
+    margin: var(--space-6) auto 0;
+    padding: var(--space-5) var(--space-6);
+    border: 1px solid rgba(32, 32, 32, 0.14);
+    border-left: 3px solid var(--color-terracotta);
+    background: var(--color-ivory);
+}
+
+.new-year-greeting__message h2 {
+    margin: 0;
+    color: var(--color-charcoal);
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.new-year-greeting__message p {
+    max-width: 760px;
+    margin: var(--space-2) 0 0;
+    color: rgba(32, 32, 32, 0.72);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.new-year-greeting__message .new-year-greeting__lead {
+    color: var(--color-charcoal);
+    font-weight: 600;
+}
+
+.new-year-greeting__message .new-year-greeting__supporting {
+    margin-top: var(--space-1);
+}
+
+.new-year-greeting__close {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    place-items: center;
+    border: 1px solid rgba(32, 32, 32, 0.2);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-charcoal);
+    cursor: pointer;
+    transition: border-color var(--transition-base), color var(--transition-base);
+}
+
+.new-year-greeting__close span {
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.new-year-greeting__close:hover,
+.new-year-greeting__close:focus-visible {
+    border-color: var(--color-terracotta);
+    color: var(--color-terracotta);
+}
+
+.new-year-greeting__close:focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .new-year-greeting {
+        width: min(calc(100% - 32px), var(--container-width));
+        gap: var(--space-3);
+        margin-top: var(--space-4);
+        padding: var(--space-4);
+    }
+
+    .new-year-greeting__message h2 {
+        font-size: 1.3rem;
+    }
+
+    .new-year-greeting__message p {
+        font-size: 0.86rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .new-year-greeting__close {
+        transition: none;
+    }
+}

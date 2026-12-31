@@ -1,0 +1,524 @@
+.poly-assistant {
+    position: relative;
+    z-index: 50;
+    font-family: var(--font-body);
+}
+
+.poly-assistant__launcher-wrap {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 51;
+}
+
+.poly-assistant__launcher {
+    position: relative;
+    display: grid;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--color-charcoal);
+    border-radius: 50%;
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    transition: background-color var(--transition-base), border-color var(--transition-base), transform var(--transition-base);
+}
+
+.poly-assistant__launcher-accent {
+    position: absolute;
+    right: 10px;
+    bottom: 12px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-terracotta);
+}
+
+.poly-assistant__launcher:hover,
+.poly-assistant__launcher:focus-visible {
+    border-color: var(--color-terracotta);
+    background: var(--color-terracotta);
+    transform: translateY(-2px);
+}
+
+.poly-assistant__launcher:focus-visible,
+.poly-assistant__icon-button:focus-visible,
+.poly-assistant__menu-panel button:focus-visible,
+.poly-assistant__quick-replies button:focus-visible,
+.poly-assistant__project-links a:focus-visible,
+.poly-assistant__contact-link:focus-visible,
+.poly-assistant__composer button:focus-visible,
+.poly-assistant__composer textarea:focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 3px;
+}
+
+.poly-assistant__tooltip {
+    position: absolute;
+    right: 76px;
+    top: 50%;
+    min-width: max-content;
+    padding: 8px 10px;
+    border: 1px solid var(--color-warm-grey);
+    border-radius: var(--radius-sm);
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%) translateX(6px);
+    transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.poly-assistant__launcher-wrap:hover .poly-assistant__tooltip,
+.poly-assistant__launcher-wrap:focus-within .poly-assistant__tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+.poly-assistant__panel {
+    position: fixed;
+    right: 24px;
+    bottom: 100px;
+    z-index: 50;
+    display: grid;
+    width: min(390px, calc(100vw - 48px));
+    height: min(600px, calc(100dvh - 124px));
+    grid-template-rows: auto minmax(180px, 1fr) auto;
+    overflow: hidden;
+    border: 1px solid var(--color-warm-grey);
+    border-radius: var(--radius-md);
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transform-origin: right bottom;
+    animation: poly-panel-in 180ms ease-out both;
+}
+
+@keyframes poly-panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.poly-assistant__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    padding: 10px 10px 10px 16px;
+    border-bottom: 1px solid rgba(217, 213, 204, 0.16);
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+}
+
+.poly-assistant__identity {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 10px;
+}
+
+.poly-assistant__identity-mark {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--color-terracotta);
+    border-radius: 50%;
+    color: var(--color-ivory);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.poly-assistant__identity-copy {
+    min-width: 0;
+}
+
+.poly-assistant__name,
+.poly-assistant__role {
+    margin: 0;
+}
+
+.poly-assistant__name {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.poly-assistant__role {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    color: var(--color-warm-grey);
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.poly-assistant__online {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #65a85a;
+}
+
+.poly-assistant__header-controls {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.poly-assistant__menu {
+    position: relative;
+}
+
+.poly-assistant__icon-button {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-ivory);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    line-height: 1;
+}
+
+.poly-assistant__icon-button:hover,
+.poly-assistant__icon-button:focus-visible {
+    border-color: var(--color-warm-grey);
+}
+
+.poly-assistant__menu-panel {
+    position: absolute;
+    right: 0;
+    top: 42px;
+    z-index: 2;
+    width: 132px;
+    padding: 6px;
+    border: 1px solid var(--color-warm-grey);
+    border-radius: var(--radius-sm);
+    background: var(--color-ivory);
+}
+
+.poly-assistant__menu-panel button {
+    width: 100%;
+    min-height: 38px;
+    border: 0;
+    background: transparent;
+    color: var(--color-charcoal);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    text-align: left;
+}
+
+.poly-assistant__conversation {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px 14px 10px;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.poly-assistant__message-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.poly-assistant__message-row--visitor {
+    justify-content: flex-end;
+}
+
+.poly-assistant__bubble-avatar {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--color-terracotta);
+    border-radius: 50%;
+    color: var(--color-terracotta);
+    font-family: var(--font-heading);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.poly-assistant__message-column {
+    display: flex;
+    max-width: calc(100% - 36px);
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.poly-assistant__message-row--visitor .poly-assistant__message-column {
+    align-items: flex-end;
+}
+
+.poly-assistant__message {
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.poly-assistant__message--assistant {
+    border: 1px solid rgba(32, 32, 32, 0.06);
+    border-radius: 3px 12px 12px 12px;
+    background: var(--color-warm-grey);
+    color: var(--color-charcoal);
+}
+
+.poly-assistant__message--visitor {
+    border-radius: 12px 12px 3px 12px;
+    background: var(--color-terracotta);
+    color: var(--color-ivory);
+}
+
+.poly-assistant__quick-replies {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 7px;
+}
+
+.poly-assistant__quick-replies button {
+    min-height: 34px;
+    padding: 6px 9px;
+    border: 1px solid var(--color-warm-grey);
+    border-radius: 999px;
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    line-height: 1.25;
+}
+
+.poly-assistant__quick-replies button:hover {
+    border-color: var(--color-terracotta);
+    color: var(--color-terracotta);
+}
+
+.poly-assistant__project-links {
+    display: grid;
+    gap: 5px;
+    width: 100%;
+    margin-top: 7px;
+}
+
+.poly-assistant__project-links a,
+.poly-assistant__contact-link {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 5px;
+    color: var(--color-terracotta);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.poly-assistant__project-links a:hover,
+.poly-assistant__contact-link:hover {
+    text-decoration: underline;
+}
+
+.poly-assistant__contact-link {
+    margin-top: 7px;
+}
+
+.poly-assistant__typing {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    min-height: 38px;
+    padding: 10px 12px;
+    border-radius: 3px 12px 12px 12px;
+    background: var(--color-warm-grey);
+}
+
+.poly-assistant__typing span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(32, 32, 32, 0.58);
+    animation: poly-typing 900ms ease-in-out infinite;
+}
+
+.poly-assistant__typing span:nth-child(2) {
+    animation-delay: 120ms;
+}
+
+.poly-assistant__typing span:nth-child(3) {
+    animation-delay: 240ms;
+}
+
+@keyframes poly-typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.48;
+    }
+    30% {
+        transform: translateY(-3px);
+        opacity: 1;
+    }
+}
+
+.poly-assistant__composer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: end;
+    padding: 10px;
+    border-top: 1px solid var(--color-warm-grey);
+    background: var(--color-ivory);
+}
+
+.poly-assistant__composer textarea {
+    min-width: 0;
+    min-height: 44px;
+    max-height: 112px;
+    resize: vertical;
+    border: 1px solid var(--color-warm-grey);
+    border-radius: var(--radius-sm);
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    line-height: 1.45;
+    padding: 10px;
+}
+
+.poly-assistant__composer textarea::placeholder {
+    color: rgba(32, 32, 32, 0.48);
+}
+
+.poly-assistant__composer textarea:focus {
+    border-color: var(--color-terracotta);
+}
+
+.poly-assistant__composer textarea:disabled {
+    opacity: 0.65;
+}
+
+.poly-assistant__composer button {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--color-charcoal);
+    border-radius: var(--radius-sm);
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.poly-assistant__composer button:hover,
+.poly-assistant__composer button:focus-visible {
+    border-color: var(--color-terracotta);
+    background: var(--color-terracotta);
+}
+
+.poly-assistant__composer button:disabled {
+    border-color: var(--color-warm-grey);
+    background: var(--color-warm-grey);
+    color: rgba(32, 32, 32, 0.48);
+    cursor: default;
+}
+
+.poly-assistant__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 700px) {
+    .poly-assistant__launcher-wrap {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .poly-assistant__launcher {
+        width: 58px;
+        height: 58px;
+        font-size: 1.4rem;
+    }
+
+    .poly-assistant__tooltip {
+        display: none;
+    }
+
+    .poly-assistant__panel {
+        right: 12px;
+        bottom: 84px;
+        width: calc(100vw - 24px);
+        height: min(560px, calc(100dvh - 96px));
+    }
+}
+
+@media (max-height: 520px) {
+    .poly-assistant__panel {
+        bottom: 76px;
+        height: calc(100dvh - 88px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .poly-assistant__launcher,
+    .poly-assistant__tooltip,
+    .poly-assistant__panel,
+    .poly-assistant__icon-button,
+    .poly-assistant__quick-replies button,
+    .poly-assistant__composer button,
+    .poly-assistant__composer textarea {
+        animation: none;
+        transition: none;
+    }
+
+    .poly-assistant__typing span {
+        animation: none;
+        opacity: 0.72;
+    }
+
+    .poly-assistant__launcher:hover,
+    .poly-assistant__launcher:focus-visible {
+        transform: none;
+    }
+}

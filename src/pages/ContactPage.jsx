@@ -1,7 +1,6 @@
-import Navigation from "../components/Navigation"
-import Footer from "../components/Footer"
 import { useState } from "react"
 import "../styles/ContactPage.css"
+import SocialLinks from "../components/SocialLinks"
 
 function ContactPage() {
     const [formValues, setFormValues] = useState({
@@ -75,27 +74,26 @@ function ContactPage() {
 
     return (
         <>
-            <Navigation />
             <main className="contact-page">
                 <section className="contact-page-workspace" aria-label="Contact details and project inquiry">
                     <div className="contact-page-aside">
-                        <div className="contact-page-intro">
+                        <div className="contact-page-intro" data-scroll-reveal>
                             <p className="contact-page-label">GET IN TOUCH</p>
                             <h1 className="contact-page-title" id="contact-page-title">Let&apos;s Work Together</h1>
                             <p className="contact-page-description">
                                 Have a project in mind? Tell me what you&apos;re working on and we can talk through how to bring it to life.
                             </p>
                         </div>
-                        <div className="contact-page-information">
-                            <div className="contact-page-info-group">
+                        <div className="contact-page-information" data-scroll-reveal-stagger>
+                            <div className="contact-page-info-group" data-scroll-reveal>
                                 <p className="contact-page-info-label"><span aria-hidden="true">⌖</span> BASED IN</p>
                                 <p className="contact-page-info-value">Kampala, Uganda</p>
                             </div>
-                            <div className="contact-page-info-group">
+                            <div className="contact-page-info-group" data-scroll-reveal>
                                 <p className="contact-page-info-label"><span aria-hidden="true">↗</span> AVAILABLE FOR</p>
                                 <p className="contact-page-info-value">New projects &amp; collaborations</p>
                             </div>
-                            <div className="contact-page-info-group">
+                            <div className="contact-page-info-group" data-scroll-reveal>
                                 <p className="contact-page-info-label"><span aria-hidden="true">✳</span> PROJECTS I WORK ON</p>
                                 <ul className="contact-page-project-list">
                                     <li>Web Design</li>
@@ -105,8 +103,22 @@ function ContactPage() {
                                 </ul>
                             </div>
                         </div>
+                        <section className="contact-page-social" aria-labelledby="contact-social-title" data-scroll-reveal>
+                            <h2 className="contact-page-info-label" id="contact-social-title">FIND ME ONLINE</h2>
+                            <SocialLinks />
+                        </section>
+                        <div className="contact-page-map" data-scroll-reveal>
+                            <p className="contact-page-info-label">LOCATION</p>
+                            <iframe
+                                title="Interactive map showing Kampala, Uganda"
+                                src="https://www.google.com/maps?q=Kampala,Uganda&amp;z=12&amp;output=embed"
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                                allowFullScreen
+                            />
+                        </div>
                     </div>
-                    <form className="contact-page-form" onSubmit={handleSubmit} noValidate aria-busy={submissionState === "submitting"}>
+                    <form className="contact-page-form" onSubmit={handleSubmit} noValidate aria-busy={submissionState === "submitting"} data-scroll-reveal>
                         <div className="contact-page-form-heading">
                             <p className="contact-page-form-number">01</p>
                             <h2 className="contact-page-form-title">YOUR DETAILS</h2>
@@ -163,7 +175,6 @@ function ContactPage() {
                     </form>
                 </section>
             </main>
-            <Footer />
         </>
     )
 }
