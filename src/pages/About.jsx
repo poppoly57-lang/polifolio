@@ -1,15 +1,12 @@
-import Navigation from "../components/Navigation"
-import Footer from "../components/Footer"
 import aboutImage from "../assets/shadia.jpeg"
 import "../styles/About.css"
 
 function About() {
     return (
         <>
-            <Navigation />
             <main className="about-intro">
                 <div className="about-intro-container">
-                    <div className="about-intro-content">
+                    <div className="about-intro-content" data-scroll-reveal>
                         <p className="about-intro-label">ABOUT ME</p>
                         <h1 className="about-intro-title">Turning Ideas Into Digital Solutions</h1>
                         <p className="about-intro-description">
@@ -35,7 +32,7 @@ function About() {
                             </div>
                         </div>
                     </div>
-                    <figure className="about-intro-image-wrapper">
+                    <figure className="about-intro-image-wrapper" data-scroll-reveal>
                         <img
                             className="about-intro-image"
                             src={aboutImage}
@@ -46,7 +43,7 @@ function About() {
             </main>
             <section className="about-skills" aria-labelledby="about-skills-title">
                 <div className="about-skills-container">
-                    <div className="about-skills-intro">
+                    <div className="about-skills-intro" data-scroll-reveal>
                         <p className="about-skills-label">MY SKILLS</p>
                         <h2 className="about-skills-title" id="about-skills-title">What I work with.</h2>
                         <p className="about-skills-description">
@@ -54,7 +51,7 @@ function About() {
                         </p>
                     </div>
                     <div className="about-skills-layout">
-                        <article className="about-skill-development">
+                        <article className="about-skill-development" data-scroll-reveal>
                             <div className="about-skill-heading">
                                 <p className="about-skill-number">01</p>
                                 <h3 className="about-skill-title">WEB DEVELOPMENT</h3>
@@ -82,8 +79,8 @@ function About() {
                                 </div>
                             </div>
                         </article>
-                        <div className="about-skills-tools">
-                            <article className="about-skill-tools-group">
+                        <div className="about-skills-tools" data-scroll-reveal-stagger>
+                            <article className="about-skill-tools-group" data-scroll-reveal>
                                 <div className="about-skill-heading">
                                     <p className="about-skill-number">02</p>
                                     <h3 className="about-skill-title">VIDEO EDITING</h3>
@@ -94,7 +91,7 @@ function About() {
                                     <li className="about-skill-tool">Adobe After Effects</li>
                                 </ul>
                             </article>
-                            <article className="about-skill-tools-group">
+                            <article className="about-skill-tools-group" data-scroll-reveal>
                                 <div className="about-skill-heading">
                                     <p className="about-skill-number">03</p>
                                     <h3 className="about-skill-title">GRAPHIC DESIGN</h3>
@@ -112,7 +109,7 @@ function About() {
             </section>
             <section className="about-more" aria-labelledby="about-more-title">
                 <div className="about-more-container">
-                    <div className="about-more-content">
+                    <div className="about-more-content" data-scroll-reveal>
                         <p className="about-more-label">MORE ABOUT ME</p>
                         <h2 className="about-more-title" id="about-more-title">More than just the final result.</h2>
                         <div className="about-more-copy">
@@ -120,22 +117,22 @@ function About() {
                             <p>Whether I’m building a website, creating visual content or editing a video, I’m always interested in the process behind the final result — understanding the idea, finding what works and refining the details until everything feels right.</p>
                         </div>
                     </div>
-                    <div className="about-more-points" aria-label="Creative principles">
-                        <article className="about-more-point">
+                    <div className="about-more-points" aria-label="Creative principles" data-scroll-reveal-stagger>
+                        <article className="about-more-point" data-scroll-reveal>
                             <p className="about-more-point-number">01</p>
                             <div>
                                 <h3 className="about-more-point-title">CURIOUS BY NATURE</h3>
                                 <p className="about-more-point-text">Always exploring new ideas, tools and creative approaches.</p>
                             </div>
                         </article>
-                        <article className="about-more-point">
+                        <article className="about-more-point" data-scroll-reveal>
                             <p className="about-more-point-number">02</p>
                             <div>
                                 <h3 className="about-more-point-title">DETAIL MATTERS</h3>
                                 <p className="about-more-point-text">Small decisions can make a big difference in the final result.</p>
                             </div>
                         </article>
-                        <article className="about-more-point">
+                        <article className="about-more-point" data-scroll-reveal>
                             <p className="about-more-point-number">03</p>
                             <div>
                                 <h3 className="about-more-point-title">KEEP IT PURPOSEFUL</h3>
@@ -147,26 +144,26 @@ function About() {
             </section>
             <section className="about-approach" aria-labelledby="about-approach-title">
                 <div className="about-approach-container">
-                    <div className="about-approach-heading">
+                    <div className="about-approach-heading" data-scroll-reveal>
                         <p className="about-approach-label">MY APPROACH</p>
                         <h2 className="about-approach-title" id="about-approach-title">Simple ideas. Thoughtful work.</h2>
                     </div>
-                    <div className="about-approach-list">
-                        <article className="about-approach-item">
+                    <div className="about-approach-list" data-scroll-reveal-stagger>
+                        <article className="about-approach-item" data-scroll-reveal>
                             <p className="about-approach-number">01</p>
                             <div>
                                 <h3 className="about-approach-item-title">UNDERSTAND</h3>
                                 <p className="about-approach-item-description">Every project starts with understanding the idea, the goal and the people it is meant for.</p>
                             </div>
                         </article>
-                        <article className="about-approach-item">
+                        <article className="about-approach-item" data-scroll-reveal>
                             <p className="about-approach-number">02</p>
                             <div>
                                 <h3 className="about-approach-item-title">CREATE</h3>
                                 <p className="about-approach-item-description">I explore different ideas, experiment with creative solutions and turn the strongest direction into something real.</p>
                             </div>
                         </article>
-                        <article className="about-approach-item">
+                        <article className="about-approach-item" data-scroll-reveal>
                             <p className="about-approach-number">03</p>
                             <div>
                                 <h3 className="about-approach-item-title">REFINE</h3>
@@ -177,7 +174,7 @@ function About() {
                 </div>
             </section>
             <section className="about-cta" aria-labelledby="about-cta-title">
-                <div className="about-cta-container">
+                <div className="about-cta-container" data-scroll-reveal>
                     <p className="about-cta-label">LET&apos;S WORK TOGETHER</p>
                     <div className="about-cta-content">
                         <h2 className="about-cta-title" id="about-cta-title">Have an idea in mind?</h2>
@@ -188,7 +185,6 @@ function About() {
                     </div>
                 </div>
             </section>
-            <Footer />
         </>
     )
 }

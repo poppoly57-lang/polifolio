@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom"
 import "../styles/PortfolioFooter.css"
+import SocialLinks from "./SocialLinks"
 
 function Footer() {
     return (
@@ -11,6 +12,7 @@ function Footer() {
                         <p className="portfolio-footer-description">
                             Web development,Graphic Design, content creation and video editing.
                         </p>
+                        <SocialLinks className="portfolio-footer-social" />
                     </div>
                     <nav aria-label="Footer navigation">
                         <ul className="portfolio-footer-nav">
@@ -22,7 +24,8 @@ function Footer() {
                     </nav>
                 </div>
                 <div className="portfolio-footer-bottom">
-                    <p>&copy; 2026 Olupot Polycarp Prince. All rights reserved.</p>
+                    <p>Build by: OLUPOT POLYCARP PRINCE</p>
+                    <p>&copy; 2027 Olupot Polycarp Prince. All rights reserved.</p>
                 </div>
             </div>
         </footer>
