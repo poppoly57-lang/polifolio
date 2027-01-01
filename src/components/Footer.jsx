@@ -8,7 +8,7 @@ function Footer() {
             <div className="portfolio-footer-inner">
                 <div className="portfolio-footer-main">
                     <div>
-                        <NavLink className="portfolio-footer-brand" to="/">POLIFOLIO</NavLink>
+                        <NavLink className="portfolio-footer-brand" to="/">POLYFOLIO</NavLink>
                         <p className="portfolio-footer-description">
                             Web development,Graphic Design, content creation and video editing.
                         </p>
